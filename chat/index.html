@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f9f6ef"><title>弦 · 云水间</title>
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<button id="shade" aria-label="关闭菜单"></button>
+<aside>
+<div class="brand"><b>弦</b>云水间<button id="collapse" aria-label="收起侧栏" data-icon="panel"></button></div>
+<button id="fresh" data-icon="plus">新对话</button>
+<nav><a class="back" href="../index.html">←　返回主页</a><button id="talk" data-icon="chat">与弦对话</button><button id="works" data-icon="images">作品集 <small id="count"></small></button></nav>
+<div class="recents"><div class="row spread"><h3>最近对话</h3><button id="find" data-icon="search" aria-label="搜索对话"></button></div><input id="query" type="search" placeholder="查找对话" hidden><div id="threads"></div></div>
+<div class="mountains"></div>
+<button id="profile"><span class="face"></span><span>弦<small>白龙娘 · 角色画卷</small></span><i data-icon="right"></i></button>
+</aside>
+<main>
+<header><button id="menu" data-icon="panel" aria-label="打开侧栏"></button><div id="crumb">与弦对话</div><span class="line"></span><a id="switcher" href="/?switch=1" title="切换 GPT 账号" aria-label="切换 GPT 账号">切换账号</a><span id="status"></span><button class="round" data-icon="moon" id="theme" title="切换明暗" aria-label="切换明暗"></button></header>
+<section id="chat">
+<div class="painting"></div>
+<div id="welcome">
+<div class="intro">
+<div class="eyebrow"><span></span> 白 龙 小 叙</div>
+<h1>见字如晤<em>弦</em></h1>
+<p>我是弦。今天想聊些什么？</p>
+</div>
+<button id="viewart" data-icon="expand">赏原画</button>
+</div>
+<div id="log" hidden aria-live="polite"></div>
+<div class="pad">
+<form id="compose">
+<div class="tools row"><button type="button" data-icon="chat" data-mode="chat">聊天</button><button type="button" data-icon="brush" data-mode="image">画图</button><button type="button" data-icon="film" data-mode="video">视频</button></div>
+<div id="attachment" hidden><img id="thumb" alt="参考图"><span id="filename"></span><button id="remove" type="button" data-icon="close" aria-label="移除图片"></button></div>
+<textarea id="input" rows="2" maxlength="4000" placeholder="写下想对弦说的话…" aria-label="消息"></textarea>
+<div class="bottom row"><input id="file" type="file" accept="image/png,image/jpeg,image/webp" hidden><button type="button" id="attach" data-icon="clip" title="添加参考图" aria-label="添加参考图"></button><button id="web" type="button" data-icon="globe" title="联网搜索">联网</button><div class="fill"></div><label id="modelBox"><select id="model" aria-label="当前模型"><option value="">默认模型</option></select><i data-icon="down"></i></label><button type="button" id="modelReload" hidden>重新加载模型</button><button id="go" aria-label="发送消息" data-icon="send"></button></div>
+</form>
+<div id="notice" role="status"></div>
+<div id="latest"><div class="row spread"><h2>近作</h2><button id="all" data-icon="right">查看全部</button></div><div id="strip"></div></div>
+</div>
+</section>
+<section id="gallery" hidden>
+<div class="row spread"><h1>作品集<em>藏</em></h1><button id="reload" data-icon="refresh">刷新</button></div>
+<div class="row tabs"><button data-kind="all">全部</button><button data-kind="image">图片</button><button data-kind="video">视频</button><button data-kind="fav" data-icon="heart">收藏</button><div class="fill"></div><button id="order" data-icon="sort">最新优先</button></div>
+<div id="grid"></div></section>
+</main>
+<dialog id="viewer"><div class="row"><strong id="caption"></strong><div class="fill"></div><button id="like" aria-label="收藏" data-icon="heart"></button><a id="download" data-icon="save" title="下载原件" aria-label="下载"></a><button id="close" data-icon="close" aria-label="关闭"></button></div><div class="stage"><button id="prev" data-icon="left" aria-label="上一件"></button><div id="frame"></div><button id="next" data-icon="right" aria-label="下一件"></button></div><footer id="detail"></footer></dialog>
+<script src="app.js"></script></body></html>

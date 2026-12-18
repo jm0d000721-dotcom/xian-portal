@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>云水间 · 弦</title>
+<meta name="theme-color" content="#f8f6ee"><meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="icon" href="home/icon.png"><link rel="apple-touch-icon" href="home/icon.png">
+<link rel="manifest" href="home/app.webmanifest"><link rel="stylesheet" href="home/home.css"></head>
+<body id="top">
+<header><div class="bound bar">
+<a class="brand" href="#top"><b>弦</b>云水间</a>
+<nav><a class="now" href="#top">首页</a><a href="/chat/" data-page>对话</a><a href="/chat/#/gallery" data-page>作品集</a><a href="#services">服务</a></nav>
+<div class="actions"><button id="app" data-ico="download">下载 App</button><button id="user" data-ico="user"><span id="uname">登录</span></button></div>
+</div></header>
+<main>
+<section class="hero"><div class="bound heroInner">
+<div class="copy">
+<div class="pre"><i></i> 白龙小筑</div>
+<h1>云水间<em>白龍</em></h1>
+<p>我是弦，在这里陪你聊聊天，画一幅画。</p>
+<div class="ctas"><a href="/chat/" class="mainBtn" data-page data-ico="arrow">与弦对话</a><a href="/chat/#/gallery" class="outline" data-page data-ico="picture">我的作品</a></div>
+</div>
+<button id="art" data-ico="zoom">湖上春信 · 赏原画</button>
+</div></section>
+<section class="bound services" id="services">
+<div class="sectionTitle"><h2>常用入口</h2><span></span><button id="accounts" data-ico="swap">切换 GPT 账号</button></div>
+<div class="tiles">
+<a href="/chat/" data-page><i data-ico="chat"></i><div><h3>与弦对话</h3><p>聊天、画图与视频创作</p></div><span data-ico="arrow"></span></a>
+<a href="/chat/#/gallery" data-page><i data-ico="picture"></i><div><h3>作品集</h3><p>浏览历史图片和视频</p></div><span data-ico="arrow"></span></a>
+<a href="#" id="tileAccounts"><i data-ico="swap"></i><div><h3>GPT 账号</h3><p>添加自己的账号，或用代码绑定</p></div><span data-ico="arrow"></span></a>
+<a href="#" id="tileAdmin" hidden><i data-ico="user"></i><div><h3>管理面板</h3><p>邀请码、用户与账号代码</p></div><span data-ico="arrow"></span></a>
+</div>
+</section>
+<section class="bound install"><i class="mini" data-ico="phone"></i><div><h3>把云水间带在身边</h3><p>安装到手机或电脑，轻点图标回到这里。</p></div><button id="getApp" class="outline" data-ico="download">下载 App</button></section>
+</main>
+<footer class="bound"><span>云水间　·　弦</span><span id="hint"></span><a href="#top">回到顶部 ↑</a></footer>
+<dialog id="modal"><div class="dialogTop"><h2 id="title"></h2><button aria-label="关闭" data-ico="close" id="close"></button></div>
+<div id="in"><form id="login" method="post" action="/portal/login"><label>账户<input type="text" autocomplete="username" name="username" required maxlength="64"></label><label>密码<input type="password" autocomplete="current-password" name="password" required maxlength="256"></label><button class="mainBtn">登录</button></form><button id="toRegister">没有账户？用邀请码注册</button></div>
+<div id="register"><form id="registerForm"><label>用户名<input type="text" autocomplete="username" name="username" required maxlength="32"></label><label>密码（至少 8 位）<input type="password" autocomplete="new-password" name="password" required maxlength="256"></label><label><span id="emailLabel">邮箱（选填）</span><input type="email" autocomplete="email" name="email" id="regEmail" maxlength="128"></label><div id="emailCodeRow" hidden><label>邮箱验证码<span class="codeRow"><input type="text" inputmode="numeric" autocomplete="one-time-code" name="emailCode" id="emailCode" maxlength="6" pattern="[0-9]{6}" placeholder="6 位数字"><button type="button" id="sendCode" class="outline">发送验证码</button></span></label></div><label>邀请码<input type="text" name="invite" required maxlength="64" placeholder="向管理员索取"></label><button class="mainBtn">注册</button></form><button id="toLogin">已有账户，去登录</button></div>
+<div id="admin"><h4>邀请码</h4><form id="inviteForm" class="inlineForm"><input name="code" placeholder="自定义邀请码（留空随机）" maxlength="64"><input name="days" type="number" min="0" max="3650" placeholder="有效天数（0=不限）"><button class="outline">发放</button></form><div id="inviteList" class="listBox"></div>
+<h4>共享 GPT 账号代码</h4><div id="sharedList" class="listBox"></div>
+<h4>用户</h4><div id="userList" class="listBox"></div>
+<p><a href="/qq/">QQ 管理入口 →</a></p></div>
+<div id="out"><p id="whoami"></p><button id="showAccounts" data-ico="swap">切换 GPT 账号</button><button id="showAdmin" hidden>管理面板</button><button id="logout">退出登录</button></div>
+<div id="choose"><p>只切换当前网页会话使用的 ChatGPT 账号。</p><div id="profiles"></div>
+<details open><summary>添加自己的 ChatGPT 账号</summary><form id="addAccountForm" class="inlineForm"><input name="label" required maxlength="24" placeholder="账号名称，如 我的号"><button class="outline">开始授权</button></form><div id="deviceBox"></div><p>点授权链接，在你自己的浏览器登录 ChatGPT 并输入设备码；完成后这里会自动刷新。该账号只有你能用。</p></details>
+<details><summary>用代码绑定共享账号</summary><form id="bindForm" class="inlineForm"><input name="code" required maxlength="64" placeholder="管理员给的代码"><button class="outline">绑定</button></form></details></div>
+<div id="install">
+<p id="platform">安装网页版应用（PWA），桌面和手机共用同一站点。</p>
+<button class="mainBtn" id="installNow" hidden>安装云水间</button>
+<h4>电脑 · Chrome / Edge</h4><p>打开部署后的主页，点地址栏的安装图标，或从浏览器菜单选择“安装应用”。</p>
+<h4>安卓 · Chrome</h4><p>打开浏览器菜单，选择“添加到主屏幕”或“安装应用”。</p>
+<h4>iPhone / iPad · Safari</h4><p>轻点分享，再选择“添加到主屏幕”。</p>
+<a id="shortcut" download="云水间.url" href="home/Xian.url" data-ico="download">下载 Windows 桌面快捷方式</a>
+</div>
+<div id="see"><img src="home/portrait.png" alt="白龙娘弦，银白长发，手执团扇，倚栏望向春日湖面。"><a href="home/portrait.png" download="弦-湖上春信.png" data-ico="download">下载原画</a></div>
+<div id="preview"><p>这是本地预览。账户登录和 GPT 切换请在部署后的 HTTPS 站点操作。</p><a class="mainBtn" href="https://chatgpt.baba.lat/">前往主站</a></div>
+<p id="message" role="status"></p></dialog>
+<script src="home/home.js"></script></body></html>

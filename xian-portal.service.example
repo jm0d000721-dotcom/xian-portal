@@ -1,0 +1,31 @@
+[Unit]
+Description=Xian private portal
+After=network-online.target
+[Service]
+Type=simple
+User=xian
+Group=xian
+WorkingDirectory=/opt/xian-portal
+Environment=PUBLIC_ORIGIN=https://chatgpt.baba.lat
+Environment=BOT_ROOT=/srv/QQ-Codex
+Environment=PORT=3178
+Environment=ENABLE_CHAT=0
+Environment=XIAN_ACCOUNTS=/var/lib/xian-portal/profiles
+Environment=XIAN_DATA=/var/lib/xian-portal/data
+# Email verification (Resend): keep 0 until the sending domain's DNS is
+# verified in Resend and the API key file exists; then set to 1 and restart.
+# With 0, registration is invite-only as before (email optional).
+Environment=ENABLE_EMAIL_VERIFY=0
+Environment=RESEND_API_KEY_FILE=/home/ubuntu/white-dragon/private/resend-key.txt
+Environment=RESEND_FROM=noreply@chatgpt.baba.lat
+# Optional, defaults to https://api.resend.com (tests point this at a mock):
+#Environment=RESEND_API_BASE=https://api.resend.com
+StateDirectory=xian-portal
+ExecStart=/usr/bin/node /opt/xian-portal/server.mjs
+UMask=0077
+PrivateTmp=true
+NoNewPrivileges=true
+Restart=on-failure
+RestartSec=5
+[Install]
+WantedBy=multi-user.target

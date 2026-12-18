@@ -1,0 +1,6 @@
+{
+ "id":"/","name":"云水间 · 弦","short_name":"云水间","lang":"zh-CN","description":"与弦对话，浏览图片与视频。",
+ "start_url":"/","scope":"/","display":"standalone","background_color":"#faf8f1","theme_color":"#1a6055",
+ "icons":[{"src":"icon.png","type":"image/png","sizes":"512x512"},{"src":"small.png","type":"image/png","sizes":"192x192"}],
+ "shortcuts":[{"name":"与弦对话","url":"/chat/"},{"name":"作品集","url":"/chat/#/gallery"}]
+}

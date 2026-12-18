@@ -1,0 +1,9 @@
+node_modules/
+secure/
+private/
+*.sqlite
+*.sqlite-*
+.env
+*-key.txt
+email-code-secret
+run-*/

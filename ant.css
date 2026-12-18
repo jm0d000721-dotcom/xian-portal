@@ -1,0 +1,15 @@
+.antMain{padding:24px 0 48px}
+.antHint{color:var(--muted);margin:8px 0 16px}
+.antBar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
+.antBar select,.antBar input,.antComposer textarea{font:inherit;padding:9px 12px;border:1px solid var(--border,#ddd);border-radius:10px;background:var(--surface,#fff);color:inherit}
+.antBar button,.antComposer button{font:inherit;padding:9px 16px;border:1px solid var(--border,#ddd);border-radius:10px;background:var(--surface,#fff);color:inherit;cursor:pointer}
+.antMessages{display:flex;flex-direction:column;gap:10px;min-height:40vh;margin-bottom:16px}
+.antMsg{max-width:82%;padding:10px 14px;border-radius:14px;white-space:pre-wrap;word-break:break-word;background:var(--surface,#fff);border:1px solid var(--border,#e5e0d0)}
+.antMsg.me{align-self:flex-end}
+.antComposer{display:flex;gap:10px;align-items:flex-end}
+.antComposer textarea{flex:1;resize:vertical}
+.antKey{border:1px solid var(--border,#e5e0d0);border-radius:12px;padding:12px;background:var(--surface,#fff)}
+.antKey label{display:flex;align-items:center;gap:8px;flex:1;min-width:240px}
+.antKey input{flex:1;min-width:0}
+.antKey .antHint{margin:0}
+@media(max-width:600px){.antMsg{max-width:94%}.antBar input{flex:1}}
